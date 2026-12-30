@@ -1,0 +1,31 @@
+[project]
+name = "alice-voice-assistant"
+version = "3.0.0"
+description = "Local-first, full-duplex desktop AI voice assistant tuned for 6 GB VRAM laptops (Silero VAD + faster-whisper + Kokoro-82M + Ollama)."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "PyQt5>=5.15",
+    "requests>=2.31",
+    "numpy>=1.26",
+    "psutil>=5.9",
+    "sounddevice>=0.4.6",
+    "onnxruntime>=1.18",
+    "kokoro-onnx>=0.4.9",
+    "faster-whisper>=1.0",
+    "pyttsx3>=2.90",
+]
+
+[project.optional-dependencies]
+memory = ["sentence-transformers>=3.0"]
+dev = ["pytest>=8.0", "ruff>=0.6"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-v"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 120
+exclude = ["claude", "vosk-model-*", "models", "data"]
