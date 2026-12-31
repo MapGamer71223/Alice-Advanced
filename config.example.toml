@@ -1,0 +1,50 @@
+# Alice Configuration Template
+# Copy to config.toml (or edit config.toml directly).
+# Defaults are tuned for an RTX 3050 6 GB VRAM + 16 GB RAM laptop:
+# the LLM owns the GPU while VAD, STT, TTS, and embeddings stay on the CPU.
+
+# ── Personality ──
+persona = "jarvis"                 # jarvis | friday | friend
+# honorific = "sir"                # optional; JARVIS uses it occasionally
+
+# ── Voice output (Kokoro-82M, CPU ONNX) ──
+tts_backend = "auto"               # auto | kokoro | pyttsx3 | none
+tts_threads = 4
+kokoro_voice = "bf_alice"          # British English (or blend: "bm_george:0.6,bm_lewis:0.4")
+kokoro_voice_hi = "hf_alpha"       # auto-selected for Devanagari / Hindi text
+# tts_speed = 1.0                  # 0.8 (calm) .. 1.2 (brisk)
+# output_device = 3
+# thinking_fillers = true          # brief "One moment." cue after ~1s of LLM latency
+
+# ── Voice input (Silero VAD + faster-whisper, CPU int8) ──
+stt_backend = "auto"               # auto | faster-whisper | none
+whisper_model = "base.en"          # base.en (fast) | small.en (more accurate)
+whisper_threads = 6
+# stt_language = "en"              # "en" | "hi" | "auto"
+# vad_threshold = 0.5
+# end_silence_ms = 650             # pause that commits a finished sentence
+# end_silence_incomplete_ms = 1150 # longer wait when an utterance sounds mid-thought
+# mic_device = 1                   # list devices: python -c "import sounddevice; print(sounddevice.query_devices())"
+
+# ── Conversation feel ──
+# wake_mode = "name"               # "name": say "Alice, ..." then follow up freely | "always"
+# follow_up_s = 25.0               # seconds after speaking where wake word isn't required
+# barge_in = "auto"                # auto (speakers) | headphones | off
+# barge_in_ratio = 1.8             # raise to ~2.5 if speaker echo triggers self-interruption
+
+# ── LLM (Ollama, GPU) ──
+model_preference = ["qwen3.5:4b", "qwen3.5:2b", "qwen3:4b", "gemma3:4b", "llama3.2:3b", "qwen3:1.7b"]
+preload_llm = false
+keep_alive = "2m"
+# num_ctx = 4096                   # keep <= 4096 on 6 GB VRAM to prevent CPU offload
+# num_predict = 300
+# think = false                    # disabling thinking yields faster first-token latency
+llm_fact_extraction = false        # false = fast rule-based extraction only
+summarize_on_start = false         # skip LLM housekeeping at launch
+
+# Optional tiny CPU-only model for background housekeeping:
+# bg_model = "qwen3:1.7b"
+# bg_threads = 4
+
+# ── Desktop app allowlist (never executed via shell) ──
+# apps = { vscode = ["C:/Users/you/AppData/Local/Programs/Microsoft VS Code/Code.exe"] }

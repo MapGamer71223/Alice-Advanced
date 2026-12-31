@@ -1,40 +1,57 @@
 # Python
 __pycache__/
-*.pyc
-*.pyo
-*.pyd
+*.py[cod]
+*$py.class
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
 
 # Virtual environments
 venv/
 env/
+.venv/
 
-# Database runtime files
+# Runtime data & databases
+*.db
 *.db-wal
 *.db-shm
+*.index
+data/*.db*
+data/*.index
+data/notes.md
+data/model.onnx.json
 
-# Logs
+# Logs & caches
 logs/
 *.log
+.cache/
 
-# Audio
+# Generated / preview audio
 *.wav
 *.mp3
 
-# Models
+# Local model weights (downloaded via setup_models.py)
 *.onnx
-
-# STT models
+*.onnx.json
+/models/voices-v1.0.bin
+/models/kokoro*.onnx
+/models/silero_vad.onnx
 vosk-model-*/
 
-# Cache
-.cache/
+# Local scratch & archives
+*.zip
+part *
+claude/
+config.toml
+README.txt
 
-# OS
+# OS & editor
 .DS_Store
 Thumbs.db
-
-# VSCode
 .vscode/
+.idea/
 
 # Secrets
 .env
